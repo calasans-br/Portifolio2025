@@ -1,0 +1,389 @@
+/* Fonte */
+@font-face {
+    font-family: 'PublicPixel';
+    src: url('fonts/PublicPixel.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    font-family: 'PublicPixel', monospace;
+    overflow: hidden;
+}
+
+/* Tela de Loading */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: 9999;
+}
+
+#loading-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Conteúdo Principal */
+#site-content {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    background: #000;
+    position: relative;
+}
+
+/* Inventário */
+.inventory {
+    background: black;
+    width: 350px;
+    font-size: 16px;
+    padding: 25px 25px 25px 60px;
+    border: 4px solid white;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 1000;
+}
+
+/* Div Statz */
+.statz {
+    background: black;
+    width: 600px;
+    font-size: 16px;
+    padding: 25px;
+    border: 4px solid white;
+    position: fixed;
+    top: 50%;
+    left: 57%;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 1000;
+    color: white;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 5px 0;
+    border-bottom: 1px solid #333;
+}
+
+.stat-label {
+    color: #ffffff;
+}
+
+.stat-value {
+    color: rgb(255, 238, 0);
+}
+
+/* Div Cell */
+.cell {
+    background: black;
+    width: 700px;
+    font-size: 16px;
+    padding: 25px;
+    border: 4px solid white;
+    position: fixed;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 1000;
+    color: white;
+}
+
+.contact-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    background: #222;
+    border-color: #ffcc00;
+    transform: scale(1.02);
+}
+
+.contact-item:active {
+    transform: scale(0.98);
+}
+
+.contact-label {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+.contact-value {
+    color: white;
+}
+
+.item {
+    padding: 8px 0;
+    color: white;
+    position: relative;
+    font-family: 'PublicPixel', monospace;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform-origin: left center;
+}
+
+/* CORAÇÃO COM IMAGEM */
+.item::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background-image: url('img/heart.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.item:hover::before {
+    opacity: 1;
+}
+
+/* Efeito de aumento no hover */
+.item:hover {
+    transform: scale(1.15);
+    margin-left: 15px;
+    color: #ffcc00;
+    text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+}
+
+/* Efeito de clique */
+.item:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+.describe {
+    display: flex;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.describe div {
+    color: white;
+    cursor: pointer;
+    position: relative;
+    font-family: 'PublicPixel', monospace;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.describe div::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    background-image: url('img/heart.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.describe div:hover::before {
+    opacity: 1;
+}
+
+/* Efeito de aumento nos botões */
+.describe div:hover {
+    transform: scale(1.1);
+}
+
+/* Área de descrição */
+#item-description {
+    position: fixed;
+    top: 50%;
+    right: 100px;
+    transform: translateY(-50%);
+    width: 250px;
+    padding: 20px;
+    background: black;
+    border: 3px solid white;
+    color: white;
+    text-align: center;
+    font-family: 'PublicPixel', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#description-image {
+    width: 100px;
+    height: 100px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 2px solid white;
+}
+
+#description-text {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Status */
+.status {
+    position: fixed;
+    top: 170px;
+    left: 410px;
+    padding: 10px 15px;
+    color: white;
+    background: black;
+    width: 150px;
+    border: 3px solid white;
+    font-family: 'PublicPixel', monospace;
+}
+
+.status .nome {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.status .level,
+.status .Hp,
+.status .G {
+    font-size: 16px;
+    margin-bottom: 6px;
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    align-items: center;
+    column-gap: 20px;
+}
+
+.status .level span:first-child,
+.status .Hp span:first-child,
+.status .G span:first-child {
+    text-align: left;
+}
+
+.status .level span:last-child,
+.status .Hp span:last-child,
+.status .G span:last-child {
+    text-align: right;
+}
+
+/* Topics */
+.topics {
+    position: fixed;
+    top: 320px;
+    left: 410px;
+    width: 150px;
+    padding: 20px 15px;
+    color: white;
+    background: black;
+    border: 3px solid white;
+    font-family: 'PublicPixel', monospace;
+}
+
+.topics .nome {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.topics .nome::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-image: url('img/heart.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.topics .nome:hover::before {
+    opacity: 1;
+}
+
+/* Estilo para os botões quando ativos */
+.topics .nome.active {
+    color: #ffcc00;
+    text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+}
+
+.topics .nome.active::before {
+    opacity: 1 !important;
+}
+
+/* Efeito de clique nos botões */
+.topics .nome:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-overlay-enclosure,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls,
+video::-webkit-media-controls-picture-in-picture-button {
+    display: none !important;
+}
+
+/* Estilos para o vídeo ESC */
+#esc-video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#esc-video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Esconder controles do vídeo ESC */
+#esc-video::-webkit-media-controls-enclosure,
+#esc-video::-webkit-media-controls-overlay-enclosure,
+#esc-video::-webkit-media-controls-panel,
+#esc-video::-webkit-media-controls,
+#esc-video::-webkit-media-controls-picture-in-picture-button {
+    display: none !important;
+}
